@@ -4,10 +4,10 @@
 // Har bir so'zni teskari yozing, lekin so'zlar
 // ketma-ketligini o'zgartirmang.
 
-function reverseSentence(str) {
+function reverseSentence(str: string) {
   return str
     .split(" ")
-    .map(word => word.split("").reverse().join(""))
+    .map((word: string) => word.split("").reverse().join(""))
     .join(" ");
 }
 

@@ -3,7 +3,7 @@
     "target": "ES2016",
     "module": "CommonJS",
     "esModuleInterop": true,
-    "rootDir": "src",
+    "rootDir": ".",
     "outDir": "dist"
   }
 }
