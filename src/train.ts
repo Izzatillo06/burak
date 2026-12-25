@@ -1,3 +1,18 @@
+// TASK N:
+// Shunday function yozing, u string qabul qilsin
+// va string palindrom ekanligini aniqlab,
+// boolean qiymat qaytarsin.
+// MASALAN: palindromCheck("dad") return true;
+// palindromCheck("son") return false;
+
+function palindromCheck(str: string): boolean {
+    return str === str.split("").reverse().join("");
+}
+
+console.log(palindromCheck("dad"));
+console.log(palindromCheck("son"));
+
+
 // TASK M:
 
 // Shunday function yozing, u raqamlardan tashkil topgan array
@@ -8,14 +23,14 @@
 // MASALAN: getSquareNumbers([1, 2, 3]) return
 // [{number: 1, square: 1}, {number: 2, square: 4}, {number: 3, square: 9}];
 
-function getSquareNumbers(arr: number[]) {
-  return arr.map(num => ({
-    number: num,
-    square: num * num
-  }));
-}
+// function getSquareNumbers(arr: number[]) {
+//   return arr.map(num => ({
+//     number: num,
+//     square: num * num
+//   }));
+// }
 
-console.log(getSquareNumbers([1, 2, 3]));
+// console.log(getSquareNumbers([1, 2, 3]));
 
 
 // TASK L
