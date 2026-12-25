@@ -13,6 +13,8 @@ console.log(palindromCheck("dad"));
 console.log(palindromCheck("son"));
 
 
+
+
 // TASK M:
 
 // Shunday function yozing, u raqamlardan tashkil topgan array
@@ -31,6 +33,9 @@ console.log(palindromCheck("son"));
 // }
 
 // console.log(getSquareNumbers([1, 2, 3]));
+
+
+
 
 
 // TASK L
