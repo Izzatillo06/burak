@@ -1,3 +1,13 @@
+/**
+ Traditional Api
+ Res Api
+ GraphQL Api
+ ...
+ */
+
+
+
+
 /* Project Standarts:
 -Logging standards
 -Naming standards:
