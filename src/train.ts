@@ -5,12 +5,12 @@
 // MASALAN: palindromCheck("dad") return true;
 // palindromCheck("son") return false;
 
-function palindromCheck(str: string): boolean {
-    return str === str.split("").reverse().join("");
-}
+// function palindromCheck(str: string): boolean {
+//     return str === str.split("").reverse().join("");
+// }
 
-console.log(palindromCheck("dad"));
-console.log(palindromCheck("son"));
+// console.log(palindromCheck("dad"));
+// console.log(palindromCheck("son"));
 
 
 
