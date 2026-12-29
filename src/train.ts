@@ -1,3 +1,27 @@
+// MIT TASK O:
+// Shunday function yozing va u har xil qiymatlardan iborat array qabul qilsin.
+// Va array ichidagi sonlar yig'indisini hisoblab chiqqan javobni qaytarsin.
+
+// MASALAN: calculateSumOfNumbers([10, "10", {son: 10}, true, 35]);
+// return 45
+
+function calculateSumOfNumbers(arr: unknown[]): number {
+  let sum = 0;
+
+  for (const item of arr) {
+    if (typeof item === "number") {
+      sum += item;
+    }
+  }
+
+  return sum;
+}
+
+console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]));
+
+
+
+
 /**
  Traditional Api
  Res Api
