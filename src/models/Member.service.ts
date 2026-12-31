@@ -39,8 +39,15 @@ class MemberService {
     )
     .exec();
    if (!member) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
+   
+   const isMatch = await bcrypt.compare(
+    input.memberPassword, 
+    member.memberPassword
+  );
+    //const isMatch = input.memberPassword === member.memberPassword;
 
-    const isMatch = input.memberPassword === member.memberPassword;
+
+
     if (!isMatch) {
       throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
     }
