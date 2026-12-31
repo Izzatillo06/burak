@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "ES2016",
     "module": "CommonJS",
+    "strictNullChecks": false,
     "esModuleInterop": true,
     "rootDir": ".",
     "outDir": "dist"
