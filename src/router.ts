@@ -1,5 +1,8 @@
 import express from "express";
-const router = express.Router ();
+const router = express.Router();
 import memberController from "./controllers/member.controller";
-export default router;
 
+router.post("/login", memberController.login);
+router.post("/signup", memberController.signup);
+
+export default router;
