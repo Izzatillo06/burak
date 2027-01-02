@@ -19,7 +19,7 @@ class MemberService {
     try {
       const result = await this.memberModel.create(input);
       result.memberPassword = "";
-      return result;
+      return result.toJSON();
     } catch (err) {
       console.log("Error, model:signup", err);
       throw new Errors(HttpCode.BAD_REQUEST, Message.USED_NICK_PHONE);
@@ -34,7 +34,7 @@ class MemberService {
         { memberNick: 1, memberPassword: 1 },
       )
       .exec();
-    if (!member?.memberPassword) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
+    if (!member) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
 
     const isMatch = await bcrypt.compare(
       input.memberPassword,
@@ -44,9 +44,7 @@ class MemberService {
     if (!isMatch) {
       throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
     }
-    const result = await this.memberModel.findById(member._id).lean().exec();
-    if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
-    return result;
+    return await this.memberModel.findById(member._id).lean().exec();
   }
 
   /** SSR */
@@ -77,7 +75,7 @@ class MemberService {
         { memberNick: 1, memberPassword: 1 },
       )
       .exec();
-    if (!member?.memberPassword) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
+    if (!member) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
 
     const isMatch = await bcrypt.compare(
       input.memberPassword,
@@ -88,9 +86,7 @@ class MemberService {
       throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
     }
 
-    const result = await this.memberModel.findById(member._id).exec();
-    if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
-    return result;
+    return await this.memberModel.findById(member._id).exec();
   }
 }
 

@@ -8,15 +8,15 @@ MASALAN: objectToArray( {a: 10, b: 20}) return [['a', 10], ['b', 20]]
 */
 
 // masalani yechimi
-function objectToArray(obj: any) {
-  const result = [];
-  for (let key in obj) {
-    result.push([key, obj[key]]);
-  }
-  return result;
-}
+// function objectToArray(obj: any) {
+//   const result = [];
+//   for (let key in obj) {
+//     result.push([key, obj[key]]);
+//   }
+//   return result;
+// }
 
-console.log(objectToArray({ a: 10, b: 20 }));
+// console.log(objectToArray({ a: 10, b: 20 }));
 
 //console.log("============================================================")
 
